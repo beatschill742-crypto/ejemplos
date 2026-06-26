@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Valeria</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: #fffcfd; /* Blanco con un levísimo toque rosa */
+            color: #2d3748; 
+            overflow-x: hidden;
+        }
+        .font-serif-elegant { font-family: 'Cinzel', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        
+        /* Paleta Rose Gold / Blush */
+        .rose-gradient-text { 
+            background: linear-gradient(135deg, #b76e79, #d4a5a5, #b76e79); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+        }
+        .rose-bg { 
+            background: linear-gradient(135deg, #d4a5a5, #b76e79); 
+        }
+        
+        /* Animaciones suaves */
+        .fade-in-up { animation: fadeInUp 1.2s ease-out forwards; opacity: 0; transform: translateY(20px); }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        /* Fondo del Hero sutil y elegante */
+        .hero-bg {
+            background-image: 
+                radial-gradient(circle at 50% 50%, rgba(255,255,255,0.8), rgba(255,252,253,1)),
+                url('https://images.unsplash.com/photo-1518049362265-d5b2a6467637?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+        }
+
+        /* Destellos flotantes (Pétalos/Luces) */
+        .sparkle {
+            position: absolute; width: 4px; height: 4px; background: #e0bfb8; border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(224, 191, 184, 0.4); animation: floatUp 6s infinite linear; opacity: 0;
+        }
+        @keyframes floatUp { 0% { transform: translateY(0) scale(1); opacity: 0; } 50% { opacity: 0.6; } 100% { transform: translateY(-100px) scale(0); opacity: 0; } }
+
+        /* Separador Minimalista */
+        .separator { display: flex; align-items: center; justify-content: center; margin: 3rem 0; opacity: 0.5; }
+        .separator::before, .separator::after { content: ''; height: 1px; width: 40px; background-color: #b76e79; }
+        .separator-icon { margin: 0 10px; color: #b76e79; font-size: 1rem; }
+    </style>
+</head>
+
+<body x-data="invitationApp()" x-init="initTimer()" class="relative">
+
+    <!-- Partículas de fondo -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <header class="hero-bg min-h-screen flex flex-col items-center justify-center relative px-4 text-center z-10">
+        
+        <!-- Marco minimalista -->
+        <div class="absolute inset-6 border border-[#b76e79]/20 pointer-events-none rounded-2xl"></div>
+
+        <div class="relative z-10 fade-in-up flex flex-col items-center">
+            <p class="font-serif-elegant text-[10px] uppercase tracking-[0.4em] text-gray-500 mb-8">Mis Quince Años</p>
+            
+            <h1 class="font-cursive text-7xl md:text-8xl rose-gradient-text mb-6 drop-shadow-sm leading-tight pb-2">
+                Valeria
+            </h1>
+            
+            <p class="text-xs font-medium uppercase tracking-[0.25em] text-gray-600 mt-6 mb-2">Sábado, 15 de Agosto 2026</p>
+            <p class="text-[9px] uppercase tracking-widest text-[#b76e79] font-bold">Cuernavaca, Morelos</p>
+        </div>
+        
+        <div class="absolute bottom-12 animate-bounce text-[#b76e79]/50">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </header>
+
+    <section class="py-24 px-4 bg-white text-center relative z-10">
+        <h2 class="font-serif-elegant text-sm uppercase tracking-widest text-gray-400 mb-12">Faltan</h2>
+        
+        <div class="flex justify-center gap-6 md:gap-10 max-w-lg mx-auto">
+            <div class="flex flex-col items-center">
+                <span class="font-serif-elegant text-3xl md:text-4xl text-[#b76e79]" x-text="days">00</span>
+                <span class="text-[8px] uppercase tracking-widest text-gray-400 mt-2">Días</span>
+            </div>
+            <div class="w-px h-10 bg-gray-200 mt-2"></div>
+            <div class="flex flex-col items-center">
+                <span class="font-serif-elegant text-3xl md:text-4xl text-[#b76e79]" x-text="hours">00</span>
+                <span class="text-[8px] uppercase tracking-widest text-gray-400 mt-2">Horas</span>
+            </div>
+            <div class="w-px h-10 bg-gray-200 mt-2"></div>
+            <div class="flex flex-col items-center">
+                <span class="font-serif-elegant text-3xl md:text-4xl text-[#b76e79]" x-text="minutes">00</span>
+                <span class="text-[8px] uppercase tracking-widest text-gray-400 mt-2">Mins</span>
+            </div>
+        </div>
+        
+        <div class="separator"><i data-lucide="heart" class="w-4 h-4 text-[#b76e79] fill-current opacity-50"></i></div>
+        
+        <p class="max-w-md mx-auto text-sm text-gray-500 leading-relaxed font-light px-4">
+            "Hay momentos en la vida que son especiales por sí solos, pero compartirlos con las personas que más quiero los hace inolvidables."
+        </p>
+    </section>
+
+    <section class="py-20 px-4 bg-[#fffafb] relative z-10">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Ceremonia -->
+                <div class="bg-white p-10 rounded-3xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] text-center relative overflow-hidden group border border-gray-50 transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="church" class="w-5 h-5 text-[#b76e79]"></i>
+                    </div>
+                    <h3 class="font-serif-elegant font-bold text-lg mb-2 text-gray-800">Ceremonia Religiosa</h3>
+                    <p class="text-xs uppercase tracking-widest text-[#b76e79] font-bold mb-4">16:00 Hrs</p>
+                    <p class="text-sm text-gray-600 mb-1 font-medium">Parroquia de San Miguel Arcángel</p>
+                    <p class="text-xs text-gray-400 mb-8 font-light">Av. de la Luz #45, Centro Histórico</p>
+                    <button class="bg-transparent border border-[#b76e79] text-[#b76e79] px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-[#b76e79] hover:text-white transition-colors mx-auto">
+                        Ver Ubicación
+                    </button>
+                </div>
+
+                <!-- Recepción -->
+                <div class="bg-white p-10 rounded-3xl shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] text-center relative overflow-hidden group border border-gray-50 transition-all hover:-translate-y-1">
+                    <div class="w-12 h-12 bg-pink-50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="glass-water" class="w-5 h-5 text-[#b76e79]"></i>
+                    </div>
+                    <h3 class="font-serif-elegant font-bold text-lg mb-2 text-gray-800">Recepción</h3>
+                    <p class="text-xs uppercase tracking-widest text-[#b76e79] font-bold mb-4">19:00 Hrs</p>
+                    <p class="text-sm text-gray-600 mb-1 font-medium">Jardín de las Rosas</p>
+                    <p class="text-xs text-gray-400 mb-8 font-light">Blvd. Primavera Sur, Zona Esmeralda</p>
+                    <button class="bg-transparent border border-[#b76e79] text-[#b76e79] px-6 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-[#b76e79] hover:text-white transition-colors mx-auto">
+                        Ver Ubicación
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-white text-center relative z-10 border-t border-gray-50">
+        <div class="max-w-2xl mx-auto space-y-16">
+            <div>
+                <i data-lucide="shirt" class="w-6 h-6 mx-auto text-[#b76e79] mb-4 opacity-70"></i>
+                <h3 class="font-serif-elegant text-lg font-bold text-gray-800 mb-2">Código de Vestimenta</h3>
+                <p class="text-gray-500 text-sm font-light">Formal Elegante</p>
+                <p class="text-[10px] text-gray-400 mt-2 uppercase tracking-wider">Favor de evitar color rosa o blanco.</p>
+            </div>
+
+            <div>
+                <i data-lucide="gift" class="w-6 h-6 mx-auto text-[#b76e79] mb-4 opacity-70"></i>
+                <h3 class="font-serif-elegant text-lg font-bold text-gray-800 mb-2">Sugerencia de Regalo</h3>
+                <p class="text-gray-500 text-sm font-light max-w-sm mx-auto">Lo más importante es tu presencia, pero si deseas tener un detalle, habrá un buzón para lluvia de sobres en la entrada.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="pase-acceso" class="py-24 px-4 bg-[#fcf9f9] relative z-10">
+        
+        <div class="max-w-md mx-auto relative z-10">
+            <div class="text-center mb-10">
+                <h2 class="font-serif-elegant text-2xl text-gray-800 font-bold mb-2">Pase de Acceso</h2>
+                <p class="text-gray-400 text-xs font-light">Acceso digital intransferible</p>
+            </div>
+
+            <!-- Contenedor Premium -->
+            <div class="bg-white rounded-[2rem] shadow-xl overflow-hidden relative border border-gray-100">
+                
+                <div class="h-1.5 w-full transition-colors duration-500" :class="isUnlocked ? 'bg-emerald-400' : 'bg-[#b76e79]'"></div>
+
+                <div class="p-8 text-center">
+                    
+                    <!-- ESTADO 1: BLOQUEADO -->
+                    <div id="pantalla-bloqueada" class="transition-opacity duration-500">
+                        <div class="bg-gray-50 p-6 rounded-2xl mb-2 relative overflow-hidden">
+                            
+                            <h4 class="font-bold text-gray-800 text-sm mb-2 relative z-10">Validación Requerida</h4>
+                            <p class="text-xs text-gray-500 mb-6 relative z-10 font-light leading-relaxed">Para revelar tu número de mesa y tu código QR de seguridad, por favor ingresa tu número celular (10 dígitos).</p>
+                            
+                            <!-- Display de a quién va dirigido (leído de la URL) -->
+                            <div class="bg-white p-3 rounded-xl mb-4 border border-gray-100 shadow-sm hidden" id="preview-invitado">
+                                <p class="text-[8px] uppercase tracking-widest text-[#b76e79] font-bold mb-1">Pase Asignado a:</p>
+                                <p id="nombre-display" class="font-serif-elegant font-bold text-gray-800">Cargando...</p>
+                            </div>
+
+                            <input type="tel" id="telefono" placeholder="Ej: 5512345678" maxlength="10" class="w-full bg-white border border-gray-200 text-gray-800 px-4 py-3.5 rounded-xl text-center text-sm focus:outline-none focus:border-[#b76e79] focus:ring-1 focus:ring-[#b76e79] mb-2 relative z-10 font-mono tracking-widest transition-all">
+                            
+                            <p id="error-msg" class="text-red-400 text-[10px] uppercase font-bold tracking-wider mb-4 hidden">Error de conexión o número inválido</p>
+                            
+                            <button id="btn-activar" class="w-full rose-bg text-white font-bold py-3.5 rounded-xl text-[10px] uppercase tracking-[0.2em] shadow-md hover:shadow-lg transition-all relative z-10">
+                                Desbloquear Pase
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ESTADO 2: DESBLOQUEADO (Se muestra tras conectar con Firebase) -->
+                    <div id="pantalla-desbloqueada" class="hidden transition-opacity duration-500">
+                        
+                        <div class="bg-red-50 border border-red-100 text-red-600 p-4 rounded-2xl mb-6 flex flex-col items-center gap-2">
+                            <i data-lucide="camera" class="w-5 h-5"></i>
+                            <p class="text-[9px] leading-relaxed font-bold uppercase tracking-widest">Toma captura de pantalla a este QR AHORA.<br>El salón no cuenta con internet.</p>
+                        </div>
+
+                        <div class="w-full bg-pink-50/50 border border-pink-100 p-6 mb-6 text-center rounded-2xl">
+                            <p class="text-[8px] uppercase tracking-widest text-gray-400 mb-2 font-medium">Acceso VIP Confirmado</p>
+                            <p id="nombre-final" class="font-serif-elegant font-bold text-xl text-gray-800 mb-3">...</p>
+                            <div class="inline-block bg-white border border-[#b76e79] text-[#b76e79] px-6 py-1.5 rounded-full text-xs font-bold uppercase tracking-[0.2em]" id="mesa-final">Mesa --</div>
+                        </div>
+                        
+                        <!-- QR Box -->
+                        <div class="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 mb-4 inline-block relative">
+                            <div id="qrcode-container" class="w-[180px] h-[180px] bg-gray-50 rounded flex items-center justify-center"></div>
+                        </div>
+
+                        <div class="text-center mt-2">
+                            <p class="text-[9px] uppercase tracking-widest text-emerald-500 font-bold mb-1">QR Cifrado Intransferible</p>
+                            <p class="text-[9px] text-gray-400 font-light leading-relaxed px-4">Este código se activará automáticamente en recepción el día del evento.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <p class="text-center mt-6 text-[8px] text-gray-400 uppercase tracking-widest">Tecnología Logística por EventTech</p>
+        </div>
+    </section>
+
+    <script>
+        // Variables de la invitación
+        let invitadoUrl = "Invitado Especial";
+        let mesaUrl = "Pendiente";
+        let eventoNombre = "XV-VALERIA"; 
+
+        // Leer datos de la URL (?id=Familia-Gomez-m4)
+        function procesarURL() {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (id) {
+                const partes = id.split('-m');
+                invitadoUrl = partes[0].replace(/-/g, ' ').toUpperCase();
+                if(partes.length > 1) {
+                    mesaUrl = partes[1];
+                }
+                document.getElementById('nombre-display').innerText = invitadoUrl;
+                document.getElementById('preview-invitado').classList.remove('hidden');
+            }
+        }
+
+        // Lógica del Botón (SIMULACIÓN SIN FIREBASE PARA DEMO)
+        document.getElementById('btn-activar').addEventListener('click', () => {
+            const tel = document.getElementById('telefono').value;
+            const btn = document.getElementById('btn-activar');
+            const err = document.getElementById('error-msg');
+
+            // Validar que sean 10 números
+            if (tel.length < 10 || isNaN(tel)) {
+                err.innerText = "Ingresa un número a 10 dígitos.";
+                err.classList.remove('hidden');
+                return;
+            }
+
+            // UI Cargando para dar efecto de "sistema trabajando"
+            err.classList.add('hidden');
+            btn.innerText = "PROCESANDO...";
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+
+            // Simulamos una conexión a la base de datos (Espera de 1.5 segundos)
+            setTimeout(() => {
+                // EXITO: Cambiar de pantalla
+                document.getElementById('pantalla-bloqueada').classList.add('hidden');
+                document.getElementById('pantalla-desbloqueada').classList.remove('hidden');
+                
+                // Actualizar textos
+                document.getElementById('nombre-final').innerText = invitadoUrl;
+                document.getElementById('mesa-final').innerText = "Mesa " + mesaUrl;
+
+                // GENERAR QR DE DEMOSTRACIÓN (No conecta a la hostess, solo es visual)
+                const textoQR = "DEMO-XV-ACCESO-APROBADO";
+
+                new QRCode(document.getElementById("qrcode-container"), {
+                    text: textoQR,
+                    width: 180,
+                    height: 180,
+                    colorDark : "#2d3748",
+                    colorLight : "#ffffff",
+                    correctLevel : QRCode.CorrectLevel.M
+                });
+            }, 1500);
+        });
+
+        // Configuración de Alpine.js para la cuenta regresiva
+        window.invitationApp = function() {
+            return {
+                isUnlocked: false,
+                days: '00', hours: '00', minutes: '00',
+                targetDate: new Date('August 15, 2026 16:00:00').getTime(),
+
+                initTimer() {
+                    procesarURL(); 
+                    lucide.createIcons(); 
+                    this.createParticles(); 
+
+                    setInterval(() => {
+                        const now = new Date().getTime();
+                        const distance = this.targetDate - now;
+                        if (distance < 0) return;
+                        this.days = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+                        this.hours = String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+                        this.minutes = String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+                    }, 1000);
+                },
+
+                createParticles() {
+                    const container = document.getElementById('particles');
+                    for (let i = 0; i < 15; i++) {
+                        let spark = document.createElement('div');
+                        spark.classList.add('sparkle');
+                        spark.style.left = Math.random() * 100 + 'vw';
+                        spark.style.top = Math.random() * 100 + 'vh';
+                        spark.style.animationDelay = Math.random() * 5 + 's';
+                        container.appendChild(spark);
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+</html>
